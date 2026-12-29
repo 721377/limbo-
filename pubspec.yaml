@@ -1,0 +1,40 @@
+name: limbo
+description: "Limbo, a Windows focus app for a software developer."
+publish_to: 'none'
+version: 1.0.2+1
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  clock: ^1.1.2
+  drift: ^2.31.0
+  file_selector: ^1.1.0
+  flutter_riverpod: ^3.3.2
+  intl: ^0.20.2
+  # Bundles sqlite3.dll. No longer needed once Flutter is new enough for
+  # sqlite3 3.x, which ships the library itself.
+  sqlite3_flutter_libs: ^0.5.42
+  tray_manager: ^0.5.3
+  uuid: ^4.7.0
+  window_manager: ^0.5.2
+  # 1.2.0 needs win32 6, which launch_at_startup (phase 4) does not support on
+  # this Flutter version.
+  windows_single_instance: 1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.15.1
+  drift_dev: ^2.31.0
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/tray_icon.ico
